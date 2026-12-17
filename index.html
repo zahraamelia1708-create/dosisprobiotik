@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DosisProbiotik — Penakar Probiotik, Kapur & Garam Kolam</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #0284c7;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ecfeff 0%, #f0fdfa 50%, #e0f2fe 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 24px 18px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.2);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+      margin-top: 6px;
+    }
+
+    .btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-box .value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .alert-warning {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      border-left: 4px solid #d97706;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-left: 4px solid #16a34a;
+    }
+
+    .steps {
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Rule-Based Aquaculture Assistant</div>
+      <h1>DosisProbiotik</h1>
+      <p>Takaran Tepat, Air Sehat, Ikan Selamat.</p>
+    </header>
+
+    <div class="card">
+      <h2>1. Input Data Kolam</h2>
+
+      <div class="form-group">
+        <label for="bentuk">Bentuk Kolam</label>
+        <select id="bentuk" onchange="toggleUkuran()">
+          <option value="kotak">Persegi / Persegi Panjang</option>
+          <option value="bundar">Bundar (Terpal Bulat)</option>
+        </select>
+      </div>
+
+      <div id="input-kotak" class="grid">
+        <div class="form-group">
+          <label for="panjang">Panjang Kolam (meter)</label>
+          <input type="number" id="panjang" value="4" min="0.1" step="0.1" />
+        </div>
+        <div class="form-group">
+          <label for="lebar">Lebar Kolam (meter)</label>
+          <input type="number" id="lebar" value="3" min="0.1" step="0.1" />
+        </div>
+        <div class="form-group">
+          <label for="tinggiKotak">Tinggi Air (meter)</label>
+          <input type="number" id="tinggiKotak" value="0.8" min="0.1" step="0.1" />
+        </div>
+      </div>
+
+      <div id="input-bundar" class="grid hidden">
+        <div class="form-group">
+          <label for="diameter">Diameter Kolam (meter)</label>
+          <input type="number" id="diameter" value="3" min="0.5" step="0.1" />
+        </div>
+        <div class="form-group">
+          <label for="tinggiBundar">Tinggi Air (meter)</label>
+          <input type="number" id="tinggiBundar" value="0.8" min="0.1" step="0.1" />
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="form-group">
+          <label for="bahan">Jenis Bahan</label>
+          <select id="bahan">
+            <option value="probiotik">Probiotik Cair</option>
+            <option value="dolomit">Kapur Dolomit</option>
+            <option value="garam">Garam Ikan (Krosok)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="tujuan">Tujuan Perawatan</label>
+          <select id="tujuan">
+            <option value="rutin">Perawatan Rutin</option>
+            <option value="penanganan">Penanganan Masalah Air / Stres</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn" onclick="hitungDosis()">Hitung Rekomendasi Dosis</button>
+    </div>
+
+    <div id="hasil-card" class="card hidden">
+      <h2>2. Hasil Rekomendasi Dosis</h2>
+
+      <div class="result-grid">
+        <div class="stat-box">
+          <div class="label">Volume Air Kolam</div>
+          <div class="value" id="out-volume">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Takaran yang Disarankan</div>
+          <div class="value" id="out-dosis">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Waktu Tebar Terbaik</div>
+          <div class="value" id="out-waktu" style="font-size: 16px;">-</div>
+        </div>
+      </div>
+
+      <div id="out-warning" class="alert alert-warning"></div>
+
+      <h3 style="font-size: 15px; margin-bottom: 8px; color: var(--primary-dark);">Langkah Aplikasi Aman:</h3>
+      <ol id="out-steps" class="steps"></ol>
+    </div>
+
+    <footer>
+      DosisProbiotik &bull; Prototipe Edukasi Perikanan &amp; Pengantar Kecerdasan Buatan
+    </footer>
+  </div>
+
+  <script>
+    function toggleUkuran() {
+      const bentuk = document.getElementById("bentuk").value;
+      document.getElementById("input-kotak").classList.toggle("hidden", bentuk !== "kotak");
+      document.getElementById("input-bundar").classList.toggle("hidden", bentuk !== "bundar");
+    }
+
+    function hitungDosis() {
+      const bentuk = document.getElementById("bentuk").value;
+      const bahan = document.getElementById("bahan").value;
+      const tujuan = document.getElementById("tujuan").value;
+
+      let volumeM3 = 0;
+
+      if (bentuk === "kotak") {
+        const p = parseFloat(document.getElementById("panjang").value) || 0;
+        const l = parseFloat(document.getElementById("lebar").value) || 0;
+        const t = parseFloat(document.getElementById("tinggiKotak").value) || 0;
+        volumeM3 = p * l * t;
+      } else {
+        const d = parseFloat(document.getElementById("diameter").value) || 0;
+        const t = parseFloat(document.getElementById("tinggiBundar").value) || 0;
+        const r = d / 2;
+        volumeM3 = Math.PI * r * r * t;
+      }
+
+      if (volumeM3 <= 0) {
+        alert("Mohon masukkan ukuran kolam yang valid (lebih dari 0).");
+        return;
+      }
+
+      const volumeLiter = volumeM3 * 1000;
+      let dosisText = "";
+      let waktuText = "";
+      let warningText = "";
+      let steps = [];
+
+      if (bahan === "probiotik") {
+        // Standar: Rutin 5 ml/m3, Penanganan 10 ml/m3
+        const rate = tujuan === "rutin" ? 5 : 10;
+        const dosisMl = volumeM3 * rate;
+        dosisText = dosisMl.toFixed(0) + " ml";
+        waktuText = "Pagi (07.00 - 09.00)";
+        warningText = "Batas aman: Jangan menuangkan probiotik bersamaan dengan disinfektan/antibiotik karena dapat membunuh bakteri baik.";
+        steps = [
+          "Siapkan ember berisi air kolam secukupnya (2-5 liter).",
+          "Campurkan " + dosisMl.toFixed(0) + " ml probiotik cair ke dalam ember, aduk rata.",
+          "Tebar merata ke seluruh permukaan kolam saat matahari mulai hangat (pagi hari).",
+          tujuan === "rutin"
+            ? "Ulangi setiap 1 minggu sekali untuk menjaga kualitas air."
+            : "Ulangi setiap 2-3 hari sekali hingga air kembali stabil dan tidak berbau."
+        ];
+      } else if (bahan === "dolomit") {
+        // Standar: Rutin 15 gram/m3, Penanganan pH turun 30 gram/m3
+        const rate = tujuan === "rutin" ? 15 : 30;
+        const dosisGram = volumeM3 * rate;
+        dosisText = dosisGram >= 1000
+          ? (dosisGram / 1000).toFixed(2) + " kg"
+          : dosisGram.toFixed(0) + " gram";
+        waktuText = "Malam / Dini Hari";
+        warningText = "Batas aman: Jangan melebihi 50 gram/m³ sekaligus agar pH air tidak melonjak drastis dan membuat ikan stres.";
+        steps = [
+          "Larutkan " + dosisText + " kapur dolomit ke dalam ember berisi air bersih.",
+          "Aduk hingga merata lalu biarkan endapan kasar turun sebentar.",
+          "Tebar air kapur secara merata ke seluruh permukaan kolam (hindari menumpuk di satu titik).",
+          "Gunakan saat malam/pagi sebelum matahari terik agar fluktuasi pH tetap aman."
+        ];
+      } else if (bahan === "garam") {
+        // Standar: Rutin 500 gram/m3 (0.5 kg/m3), Penanganan/karantina 1000 gram/m3 (1 kg/m3)
+        const rate = tujuan === "rutin" ? 500 : 1000;
+        const dosisGram = volumeM3 * rate;
+        dosisText = dosisGram >= 1000
+          ? (dosisGram / 1000).toFixed(2) + " kg"
+          : dosisGram.toFixed(0) + " gram";
+        waktuText = "Pagi / Sore Hari";
+        warningText = "Batas aman: Gunakan garam ikan non-yodium (krosok). Hentikan jika ikan terlihat gelisah atau berenang tidak normal.";
+        steps = [
+          "Larutkan " + dosisText + " garam ikan non-yodium ke dalam ember air kolam.",
+          "Pastikan seluruh butiran garam larut sempurna sebelum ditebar.",
+          "Tuangkan perlahan di pinggir kolam atau dekat aliran air agar menyebar rata.",
+          tujuan === "rutin"
+            ? "Lakukan saat pergantian air untuk mencegah stres dan jamur."
+            : "Pantau kondisi ikan selama 24 jam ke depan dan jaga aerasi/oksigen tetap nyala."
+        ];
+      }
+
+      document.getElementById("out-volume").textContent = volumeM3.toFixed(2) + " m³ (" + volumeLiter.toFixed(0) + " L)";
+      document.getElementById("out-dosis").textContent = dosisText;
+      document.getElementById("out-waktu").textContent = waktuText;
+      document.getElementById("out-warning").textContent = warningText;
+
+      const stepsEl = document.getElementById("out-steps");
+      stepsEl.innerHTML = "";
+      steps.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        stepsEl.appendChild(li);
+      });
+
+      document.getElementById("hasil-card").classList.remove("hidden");
+      document.getElementById("hasil-card").scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
